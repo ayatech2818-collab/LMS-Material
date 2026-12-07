@@ -118,8 +118,8 @@ export default async function LoaderDashboardPage() {
     });
   }
 
-  // Vimeo publishing is limited to the Video Editor (final production stage) and above (admin).
-  const canUpload = profile?.sub_role === "video_editor" || profile?.role === "admin";
+  // All roles/sub-roles on the loader board may publish videos and files.
+  const canUpload = Boolean(profile);
 
   const totalAssigned = allTasks.filter((t) => t.current_status !== "final_approved").length;
   const revisionsCount = allTasks.filter((t) => t.current_status === "needs_revision").length;

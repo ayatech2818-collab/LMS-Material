@@ -22,10 +22,8 @@ export async function initializeVimeoUpload(
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { error: "Not authenticated" };
 
-  // Only the dedicated Video Uploader, an admin, or a Material Loader who is a Video Editor
-  // (the final stage that actually produces the finished video) may publish to Vimeo.
   if (!(await canUserUpload(user.id))) {
-    return { error: "Forbidden: only a Video Editor (or an uploader/admin) can upload videos." };
+    return { error: "Forbidden: user profile not found." };
   }
 
   const token = process.env.VIMEO_ACCESS_TOKEN;

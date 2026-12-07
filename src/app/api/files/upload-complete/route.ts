@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
 
   if (!(await canUserUpload(user.id))) {
-    return NextResponse.json({ error: "Forbidden: only a Video Editor (or an uploader/admin) can upload files." }, { status: 403 });
+    return NextResponse.json({ error: "Forbidden: user profile not found." }, { status: 403 });
   }
 
   const { id, hierarchyId, s3Key, fileName, contentType, fileSize, title } = await req.json();
